@@ -121,14 +121,11 @@ Groq scored lower. It also credited the claim in example 1 above, which the Open
 
 ## Method
 
-```mermaid
-flowchart LR
-    A["24 development<br/>paragraphs"] --> B["First prompt<br/>7 model settings × 2 runs"]
-    B --> C["Revise prompt<br/>keep 4 models"]
-    C --> D["Freeze prompt, labels and<br/>30 unseen paragraphs"]
-    D --> E["Development paragraphs<br/>× 1 run"]
-    E --> F["Unseen paragraphs<br/>× 2 runs"]
-```
+1. Test 7 model settings on 24 development paragraphs with the first prompt, two runs each.
+2. Revise the prompt and keep 4 models.
+3. Freeze the prompt, the labels and 30 unseen paragraphs.
+4. Run the 4 models once on the development paragraphs.
+5. Run them twice on the unseen paragraphs.
 
 - **Freezing.** The revised prompt, the unseen paragraphs and their labels were fixed before any model saw them. The prompt was not changed afterwards. The original frozen file contains a paragraph I cannot publish, so you cannot check its hash here.
 - **Settings.** Temperature 0, a strict JSON schema and up to 2,048 output tokens. Every OpenRouter call was pinned to CoreWeave with no fallback host. Precision was FP8 for Qwen 3.8, FP4 for Gemma 4 31B and gpt-oss, and BF16 for Qwen 4 and Gemma 4 26B.
