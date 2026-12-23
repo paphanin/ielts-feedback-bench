@@ -10,8 +10,8 @@ license: MIT
 abstract: >-
   A small benchmark that tests whether low-cost language models can judge
   three points of development in short learner-style paragraphs and quote
-  the exact words. Includes 54 labelled cases, two prompts, 705 saved
-  model calls, and an offline scorer.
+  the exact words. Includes 124 labelled cases, three prompts, 1,045 saved
+  model calls, a planned test of combining two models, and an offline scorer.
 keywords:
   - large language models
   - automated writing feedback

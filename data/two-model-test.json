@@ -1,0 +1,402 @@
+[
+  {
+    "id": "new01",
+    "text": "My friend's little boy has a problem with his eyes and he uses the large screen in the public library to enlarge the letters of his school worksheet. There is only one such machine. Even with the extra hour, his turn on the weekday waiting list would only come when the staff start to turn off the lights. Sunday opening could make a big difference for this boy.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new02",
+    "text": "In Thailand I think it is nice if children have somewhere to go on a Sunday. Not everyone likes the shopping centre because of the loud music and also the cost of things inside. The library is another choice and children can enjoy themselves there. Just sixty minutes more in the evening is very little time and for me this plan does not give enough.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new03",
+    "text": "One good point of opening on Sunday is that children can use the local library to learn about road signs. They can match pictures of signs with the correct meaning and check their answers with the staff. This is something useful when they grow up. An additional hour from Monday to Friday is too short for this kind of learning in my opinion.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new04",
+    "text": "The children of the lady who cuts my hair cannot go out without her permission. Normally she agrees to take them to the library but her last customer on school days is booked for the very time the library would now close. She cannot leave before that. On Sunday the salon is closed so the three of them can go there with no difficulty.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new05",
+    "text": "I would like to see children getting more use from the library on Sunday. For example they can join a game where they have to find a missing person on an old map of our district. The first part is played before lunch and the answer is given in the second part after lunch. It is impossible to put this whole game in the extra evening hour.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new06",
+    "text": "A small girl who sits on the bus with me really likes our public library. She has her own card with her photo on it and she keeps it in a pink bag. I believe opening on Sunday would be good for her as she could go there more often. In the evening the extra hour would never be enough for her to enjoy the place.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new07",
+    "text": "For the son of a Japanese restaurant owner near my school the public library is an interesting place. He enjoys using a special pen there to hear the correct sound of English words. He could do that on Sunday before he visits his grandmother. In my view one hour more on another day is very short because he should have more chance to improve his English.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new08",
+    "text": "The location of the library must be considered also. Children have to cross the main railway line to get there from the schools. At the end of every school day the crossing is shut for goods trains and it opens again just a few minutes before the proposed later closing time. On Sunday children can get to the library easily and stay there for a good time.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new09",
+    "text": "My younger brother is hoping to be a doctor and he likes the library display of the human body. On Sunday he could take out the different pieces of the model and put them back in the correct place. Our father will be happy to watch him doing this. I know the evening is also possible as he has done it in less than half an hour before.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new10",
+    "text": "Opening the library on Sundays can help children to have a better understanding about money. There is a computer exercise to plan the expenses of a pretend family for one month. It usually takes a few hours to go from the first pay day to the next one. With only another hour on a school evening children have to stop in the middle of the month.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new11",
+    "text": "It is common that children are not allowed to enter our library when there is no adult looking after the front desk. The town wants to keep the building open one hour longer but the person who signs children in still goes home at the old time. This means children cannot go inside for that hour. Sunday opening with all the staff is a better idea.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new12",
+    "text": "I am thinking about my neighbour who has just moved from Chiang Rai with her daughter. The daughter does not have many friends in our town yet and often stays in the house. She could go with her mother to the library on a Sunday. It is a friendly place for a new person. If there is only one extra hour I feel it will be too short.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new13",
+    "text": "For me libraries have a value that cannot be measured in money. Children can stay in a safe and comfortable building and there is no charge for entering. Also it is not necessary to be a member of any school to use the place. I support opening every Sunday for children because one extra hour is not enough time for them and their parents.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new14",
+    "text": "A girl in my mother's badminton club is only eleven but she knows a lot about weather. She wants to use the little weather station on the library roof and compare the temperature at two different times. The librarian asks her to take the readings at least two hours apart. I think it is better to let her try on Sunday than to open one hour later.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new15",
+    "text": "In my family the person who needs Sunday opening is my youngest brother. He wears a uniform for his work in the school band and must return it to the music office every evening. By the time he gets out of the line there the town library is nearly closed even under the new timetable. He could use the place properly if it opened on Sunday.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new16",
+    "text": "On Sundays children could sit around a big table in the library and learn how to play a board game about farming. Each player gets some rice fields and has to decide what to grow in them. After the game they could talk about the best plan. The extra hour after school is not long enough to include all these things and Sunday is more suitable.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new17",
+    "text": "In the wet season it is difficult for children to use the library in the evening. The road outside the library floods at high tide on school days this week and the water does not go down until after the new closing hour. For this reason I think a longer opening in the daytime on Sunday will be more useful for children than the evening idea.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new18",
+    "text": "There is a young boy who lives above our bakery and wants to make his own calendar from the library photographs of the town. His mother says they can do it there on Sunday. In the evening he can get on a computer quickly but the machine for binding the pages has a queue of more than an hour. It is popular with office workers after work.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new19",
+    "text": "For example a father in my football team has a daughter of eight. He wants her to be familiar with books and he is pleased when she asks him to take her to the library. They would read books there if it was open on Sunday. I think only one hour more each evening is too short as they really like to stay there longer.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new20",
+    "text": "I can see why some people want a longer opening on weekdays but Sunday is still my choice. Children could go to the library for a free test of their reading level and receive a list of suitable books. The test itself is only twenty minutes. One more hour in the evening is quite enough for this too but Sunday would give a bigger choice of days.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new21",
+    "text": "One of the girls who lives in my street has to go to hospital for treatment every weekday after her school finishes. She comes back to our area when even the extra hour at the library is over. The treatment is very important and she cannot change the time herself. If the library opens on Sunday this girl will have the same opportunity as other children to use it.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new22",
+    "text": "My sister's son is a big fan of trains. There are a lot of interesting books in the library and he could use them on Sunday to make a list of all the stations between our town and Bangkok. He could show the list to his classmates later. I do not think one more evening hour is sufficient for him to do this as it is not enough time.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new23",
+    "text": "There is an advantage for children who want to use the public library on Sunday. They can attend a lesson on how to look after a sick pet. Under the evening plan the bus from the schools will reach the library at the same time that the lesson ends. The teacher has another job and cannot start any later. In the daytime on Sunday there is no such problem.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new24",
+    "text": "Children should have a place like the library open on Sunday as it is good for the future of our country. I spent a lot of time in public places when I was a student and I have good memories of this. Nowadays children may feel the same as me. If the library opens just one more hour it is not enough and I cannot agree with it.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new25",
+    "text": "In the library there are old coins from many parts of Asia. On Sunday children could borrow a magnifying glass from the desk and try to find which country each coin came from. For me this is much more exciting than looking at a picture on a phone. One hour longer on weekdays will be too short for this because the children have to do it carefully.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new26",
+    "text": "One reason to open on Sunday is about the way children go to the library. The town arranges a free minibus but it must pick up passengers at every school before going to the library. The journey takes almost the whole of the additional hour so there is hardly any time there. Sunday service starts from the library area and children can come at their own time.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new27",
+    "text": "A girl I used to teach wants to enter a competition for designing a new school uniform. She can use the library on Sunday to try different patterns with the design program. It is not easy for a beginner. She spends the best part of an afternoon just getting the sizes right and she has not chosen the colours yet. A later closing of one hour cannot help much.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new28",
+    "text": "I notice that many children like to be in the public library even when it is very crowded. Opening it on Sunday can be good for them and it can bring more people into the centre of the town. It is true that one extra hour on weekdays is quite enough for a short visit. However I would like children to have the choice of Sunday as well.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new29",
+    "text": "There is a family with four children in the room next to ours. The oldest one likes to help the smaller ones learn new things. If the library opened on Sunday they could all go to the children's room and use the coloured blocks to make a model of their flat. In the evening there is not enough time because having only one more hour is too short.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new30",
+    "text": "My best friend has a little sister and her parents sell vegetables at the night market. She has to stay beside them from the end of school until the stalls close. At that time the extra evening hour finish long ago already. Nobody else can take her to the public library. On Sunday her parents do not sell so she could go there with them.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new31",
+    "text": "When I asked my little cousin about Sunday at the library she said she would love to go there with her new school friends. She is the only child in her house and she likes being around people of her age. I think it is important for her to visit a public place like this. She said another hour in the evening would be fine as well.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new32",
+    "text": "The library has a free service for children to make a copy of their hand in plaster. They can learn about the bones by looking at their own fingers. After they take the hand out the plaster has to set for much longer than an hour before they can paint it. If the library opens on Sunday children will be able to take the finished work home that day.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new33",
+    "text": "My class leader is fourteen years old and stays in the school dormitory. The school has a rule that all students must be back in their rooms before the extra evening hour at the library starts. If she breaks this rule her parents will be called to the school. The dormitory allows a day out on Sunday and she could go to the library then.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new34",
+    "text": "Most children have seen rubbish in the river but they do not know where it comes from. On Sunday the library could show them how to use a digital map to trace the rubbish back to nearby factories. They can compare the factories and discuss what should be done. I believe an hour of extra opening is too short to do this activity and have the discussion.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    }
+  },
+  {
+    "id": "new35",
+    "text": "Children in general have many reasons to like a library. It costs nothing and the air inside is clean which is important in our town at the moment. On Sunday it can be very hot outside and it is pleasant to be in a cool room. If children go for an extra hour in the evening it will not be as good as the Sunday plan.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new36",
+    "text": "My aunt has a daughter in secondary school who is preparing for a music exam. In the library she can listen to several performances of the same opera and mark the changes on her copy of the music. Just to hear the opera one time takes nearly three hours. She can have a break in the middle on Sunday but the extra evening hour cannot even cover the first part.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new37",
+    "text": "A child I met at the dentist was very proud of the new library in his village. He told me that on Sunday his father would be willing to take him there because it is a nice building and they both like it. He did not agree with opening just one hour longer as he thinks this period of time will be too short for him.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    }
+  },
+  {
+    "id": "new38",
+    "text": "For children a visit to the library could mean the chance to learn how to make a small kite on Sunday. The people who teach this skill come from another province. They always leave on the last train which goes before the proposed extra hour begins. The building can stay open later but no one will be there to teach the children how to tie the string.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    }
+  },
+  {
+    "id": "new39",
+    "text": "Public libraries should open on Sundays because children cannot always come during the week. In this town there is a rule that children must leave public buildings at seven in the evening without their parents. The new opening hour would be from seven to eight and many parents are still at work. It would be much easier for children to come in the daytime on Sunday.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": true
+    }
+  },
+  {
+    "id": "new40",
+    "text": "I know a family that has recently adopted a little boy. He is very interested in where he was born. His parents could use the library on Sunday to show him the place on a large map and find a picture of the local temple. An extra hour in the evening is not enough in my opinion because these two things cannot be finished in only one hour.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    }
+  }
+]

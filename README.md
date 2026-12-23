@@ -2,7 +2,7 @@
 
 Can a small, cheap language model tell whether a learner has developed an idea, and point to the words that show it? On 30 unseen paragraphs, **the best three models got every judgement right about 85% of the time**, for $0.03 to $0.11 per 1,000 checks. The test is too small to pick a winner among them. The hardest part was telling a real reason from a claim that only sounds like one.
 
-[Results](#results) · [Where the models went wrong](#where-the-models-went-wrong) · [Limits](#limits) · [Reproduce the tables](#reproduce-the-tables)
+[Results](#results) · [Where the models went wrong](#where-the-models-went-wrong) · [Follow-up: two models](#follow-up-asking-two-models) · [Limits](#limits) · [Reproduce the tables](#reproduce-the-tables)
 
 ## The task
 
@@ -119,7 +119,26 @@ I also ran Qwen 3.8 27B once through Groq with the same prompt.
 
 Groq scored lower. It also credited the claim in example 1 above, which the OpenRouter host got right with this prompt. This is an observation, not proof about either host. The Groq run had an output cap of 300 tokens instead of 2,048, though no answer used more than 47. I do not know what numerical precision Groq used, and there was only one run. The practical lesson is to test the exact host you plan to use, not only the model name.
 
+## Follow-up: asking two models
+
+I later tested whether Qwen 3.8 and GPT-6 Luna do better together. A point counts if either model finds it, except the activity, which needs both. The rule, labels and pass mark were fixed before running it on 40 new paragraphs.
+
+| Set | Qwen right | Luna right | Combined right | Real reasons missed: Qwen / Luna / Combined | False reasons: Qwen / Luna / Combined |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First unseen set, worked out afterwards | 52/60 | 56/60 | 57/60 | 2 / 0 / 0 of 24 | 2 / 2 / 2 |
+| Longer set, worked out afterwards | 50/60 | 53/60 | 55/60 | 4 / 4 / 2 of 28 | 2 / 3 / 3 |
+| **New set, planned test** | 52/80 | 74/80 | 71/80 | 2 / 1 / 1 of 40 | 2 / 0 / 2 |
+| All three | 154/200 | 183/200 | 183/200 | 8 / 5 / 3 of 92 | 6 / 5 / 7 |
+
+Only the new set was a planned test. The combined scores on the other two were worked out afterwards. All three use a stricter quote check, with a limit of 18 words.
+
+The rule passed its mark against Qwen, but **Luna alone did as well or better on the new set, at about half the cost of asking both**. One of the three pass conditions also depended on a single paragraph. The course now uses both models, because together they missed the fewest real reasons and one can cover if the other fails. That lead over Luna is only two checks, and both come from the longer set, where I first noticed the rule. Luna alone is a reasonable, cheaper choice.
+
+[Read the full write-up](docs/two-model-test.md), including the settings, the mistakes and the limits.
+
 ## Method
+
+This section covers the main study.
 
 1. Test 7 model settings on 24 development paragraphs with the first prompt, two runs each.
 2. Revise the prompt and keep 4 models.
@@ -139,10 +158,10 @@ An earlier exploratory round, which supplied 15 of the development paragraphs, i
 
 ## Limits
 
-- **Small.** 30 unseen paragraphs cannot rank models this close together.
-- **Short.** Unseen paragraphs are 28–45 words. Longer writing may be harder.
+- **Small.** 30 unseen paragraphs cannot rank models this close together. The follow-up added 70, but tested only two models.
+- **Short.** The main results use paragraphs of 28–45 words. The follow-up used 59–70. Longer writing may be harder.
 - **Invented.** No paragraph was written by a real learner, including those with errors.
-- **Labels not checked by a teacher.** They come from one AI-assisted pass. Some cases are open to argument, so the reason for each unseen label is in the data. No reasons were recorded for the development labels.
+- **Labels not checked by a teacher.** In the main study they come from one AI-assisted pass. For the 40 new paragraphs in the follow-up, two AI models agreed on every label. Some cases are open to argument, so the reason for each label is in the data for the unseen and longer sets. No reasons were recorded for the other two.
 - **One task.** The results cover one essay question and three points. They say nothing about IELTS bands or grammar feedback.
 - **One day.** Hosts, prices and model versions can change.
 
@@ -157,7 +176,7 @@ python3 src/score.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command rebuilds every results table on this page from the saved rows. A test checks that they match.
+The first command rebuilds every results table on this page and in the follow-up from the saved rows. A test checks that they match.
 
 ### Run the models again
 
@@ -170,14 +189,15 @@ python3 src/score.py --rows results/my-run.jsonl
 
 The runner reads the key only from the environment. Before each call it sets aside the most that call could cost, and it stops before the total for that output file passes `--limit-usd` ($0.25 by default). Run the same command again to resume. For Groq, set `GROQ_API_KEY` and use `--models qwen-3.8-27b-groq --runs 1`.
 
-This runner is a cleaned-up version of the scripts used in the study. It has been tested offline but has not made a live call. New runs may give different answers.
+This runner is a cleaned-up version of the scripts used in the main study. It does not include the follow-up, whose settings are in the [write-up](docs/two-model-test.md#settings). It has been tested offline but has not made a live call. New runs may give different answers.
 
 ## What is in the repository
 
 ```text
-data/       24 development and 30 unseen paragraphs with labels
-prompts/    the first and revised prompts, and the JSON schema
-results/    705 saved calls, one JSON object per line
+data/       24 development, 30 unseen, 30 longer and 40 new paragraphs with labels
+docs/       the follow-up write-up
+prompts/    the first and revised prompts, the Luna version, and the JSON schema
+results/    1,045 saved calls, one JSON object per line
 src/        run.py calls the models, score.py rebuilds the tables
 tests/      offline tests
 ```

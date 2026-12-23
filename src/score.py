@@ -1,15 +1,16 @@
-"""Rebuild every table in the README from the saved rows. No key, no network.
+"""Rebuild every results table in the README and docs from the saved rows. No key, no network.
 
-    python3 src/score.py                      all README tables
+    python3 src/score.py                      all published tables
     python3 src/score.py --chart              also redraw assets/unseen-results.svg
     python3 src/score.py --rows FILE --set unseen     score your own run
 """
 import argparse
+import math
 import random
 import statistics
 from collections import defaultdict
 
-from bench import FIELDS, QUOTES, ROOT, load_paragraphs, load_rows, quote_status
+from bench import FIELDS, QUOTES, ROOT, count_words, load_paragraphs, load_rows, quote_status
 
 NAMES = {
     "qwen-3.8-27b": "Qwen 3.8 27B",
@@ -20,11 +21,15 @@ NAMES = {
     "gpt-oss-20b-low": "gpt-oss-20b, low",
     "gemma-4-26b": "Gemma 4 26B A4B",
     "qwen-3.8-27b-groq": "Qwen 3.8 27B on Groq",
+    "gpt-6-luna-low": "GPT-6 Luna, low",
 }
 FINALISTS = ("qwen-3.8-27b", "gemma-4-31b", "qwen-4-35b", "gpt-oss-120b-medium")
 FIRST_ROUND = ("gemma-4-31b", "gpt-oss-120b-medium", "qwen-3.8-27b", "qwen-4-35b",
                "gpt-oss-20b-low", "gpt-oss-120b-low", "gemma-4-26b")
 RESAMPLES = 10_000
+QWEN, LUNA, COMBINED = "qwen-3.8-27b", "gpt-6-luna-low", "combined"
+MAX_QUOTE_WORDS = 18  # used in the two-model test only
+REWRITTEN = "new01"  # the one paragraph changed before the two-model test
 
 
 def decisions(row, paragraph, checked):
@@ -218,6 +223,143 @@ def report():
     return checked
 
 
+def strict_decisions(row, paragraph, limit=None):
+    """Decisions as used in the two-model test: exact quotes of 1 to 18 words, on topic only.
+
+    With a limit in seconds, a later answer counts as a failure.
+    """
+    answer = row["answer"]
+    if answer is None or (limit is not None and row["seconds"] > limit):
+        return None
+    result = {"on": answer["on"]}
+    for field in QUOTES:
+        quote = answer[field]
+        result[field] = (answer["on"] and quote_status(quote, paragraph["text"]) == "found"
+                         and 1 <= count_words(quote) <= MAX_QUOTE_WORDS)
+    return result
+
+
+def combine(first, second):
+    """Activity needs both models. The other three need either. One failure leaves the other model."""
+    if first is None or second is None:
+        return first or second
+    return {f: (first[f] and second[f]) if f == "activity" else (first[f] or second[f]) for f in FIELDS}
+
+
+def score_pair(rows, paragraphs, skip=(), limit=None):
+    """Score Qwen, Luna and the combined rule on the same checks. A failed check credits nothing."""
+    final = {(row["model"], row["paragraph"], row["run"]): row for row in rows}
+    out = {name: {"checks": 0, "correct": 0, "by_paragraph": defaultdict(list), "decisions": {}, "seconds": [], "cost": 0,
+                  "false": dict.fromkeys(FIELDS, 0), "missed": dict.fromkeys(FIELDS, 0), "wrong": []}
+           for name in (QWEN, LUNA, COMBINED, "activity only")}
+    for run in (1, 2):
+        for key, paragraph in paragraphs.items():
+            if key in skip:
+                continue
+            q, l = final[QWEN, key, run], final[LUNA, key, run]
+            a, b = strict_decisions(q, paragraph, limit), strict_decisions(l, paragraph, limit)
+            both = combine(a, b)
+            # What if only the activity part of the rule were added to Qwen?
+            part = {**a, "activity": both["activity"]} if a else a
+            for name, got, used in ((QWEN, a, (q,)), (LUNA, b, (l,)), (COMBINED, both, (q, l)), ("activity only", part, (q, l))):
+                result, labels = out[name], paragraph["labels"]
+                result["checks"] += 1
+                result["correct"] += got == labels
+                result["by_paragraph"][key].append(int(got == labels))
+                result["decisions"][key, run] = got
+                result["seconds"].append(max(row["seconds"] for row in used))
+                result["cost"] += sum(row["cost_usd"] for row in used)
+                if got != labels:
+                    result["wrong"].append(key)
+                for field in FIELDS:
+                    credited = bool(got and got[field])
+                    result["false"][field] += credited and not labels[field]
+                    result["missed"][field] += labels[field] and not credited
+    return out
+
+
+def follow_up():
+    """Tables for docs/two-model-test.md."""
+    unseen, longer, new = (load_paragraphs(name) for name in ("unseen", "longer", "two-model-test"))
+    test_rows = load_rows(ROOT / "results/two-model-test.jsonl")
+    sets = (
+        ("First unseen set, worked out afterwards", unseen,
+         load_rows(ROOT / "results/revised-prompt.jsonl") + load_rows(ROOT / "results/unseen-luna.jsonl")),
+        ("Longer set, worked out afterwards", longer, load_rows(ROOT / "results/longer.jsonl")),
+        ("**New set, planned test**", new, test_rows),
+    )
+    names = (QWEN, LUNA, COMBINED)
+    main = score_pair(test_rows, new)
+    three = [main[name] for name in names]
+    slash = lambda values: " / ".join(map(str, values))
+
+    def percentile(result):
+        return sorted(result["seconds"])[math.ceil(.95 * result["checks"]) - 1]
+
+    table("Two-model test, 40 new paragraphs, two runs each", ("80 checks", "Qwen", "Luna", "Combined"), [
+        ("All four judgements right", *(f"**{r['correct']}**" for r in three)),
+        ("Wrongly credited: child or family / activity / reason", *(slash(r["false"][f] for f in QUOTES) for r in three)),
+        ("Missed: on topic / child or family / activity / reason", *(slash(r["missed"][f] for f in FIELDS) for r in three)),
+        ("Paragraphs with a different decision in the second run, of 40", *(changed(r)[0] for r in three)),
+        ("Median wait", *(f"{statistics.median(r['seconds']):.2f} s" for r in three)),
+        ("95th percentile wait", *(f"{percentile(r):.2f} s" for r in three)),
+        ("Slowest wait", *(f"{max(r['seconds']):.2f} s" for r in three)),
+        ("Cost per 1,000 checks", *(f"${1000 * r['cost'] / r['checks']:.3f}" for r in three)),
+    ])
+
+    q, _, c = three
+    table("Pass mark, fixed before the first call", ("Condition", "Qwen", "Combined", "Met?"), [
+        ("(a) More checks fully right than Qwen", q["correct"], c["correct"], "Yes" if c["correct"] > q["correct"] else "No"),
+        ("(b) Fewer real reasons missed than Qwen", q["missed"]["time"], c["missed"]["time"],
+         "Yes" if c["missed"]["time"] < q["missed"]["time"] else "No"),
+        ("(c) At most 2 more false reasons than Qwen", q["false"]["time"], c["false"]["time"],
+         "Yes" if c["false"]["time"] <= q["false"]["time"] + 2 else "No"),
+    ])
+
+    body = []
+    for label, options in (("All answers, as planned", {}), ("Without the rewritten paragraph", {"skip": (REWRITTEN,)}),
+                           ("Answers after 8 seconds count as failures", {"limit": 8})):
+        r = score_pair(test_rows, new, **options)
+        body.append((label, r[QWEN]["checks"], *(r[n]["correct"] for n in names), slash(r[n]["missed"]["time"] for n in names)))
+    table("The same answers counted in other ways",
+          ("Counting", "Checks", "Qwen right", "Luna right", "Combined right", "Reasons missed: Qwen / Luna / Combined"), body)
+
+    body = []
+    for label, other in (("Combined minus Qwen", QWEN), ("Combined minus Luna", LUNA)):
+        low, high = interval(main[COMBINED], main[other])
+        body.append((label, f"{100 * (main[COMBINED]['correct'] - main[other]['correct']) / 80:+.1f} points", f"{low:+.0f} to {high:+.0f}"))
+    table("Paired differences in the two-model test", ("Comparison", "All four right", "95% interval"), body)
+
+    body, total = [], {n: [0, 0, 0] for n in names}
+    checks = chances = 0
+    for label, paragraphs, rows in sets:
+        r = score_pair(rows, paragraphs)
+        real = 2 * sum(p["labels"]["time"] for p in paragraphs.values())
+        checks, chances = checks + r[QWEN]["checks"], chances + real
+        for n in names:
+            for i, value in enumerate((r[n]["correct"], r[n]["missed"]["time"], r[n]["false"]["time"])):
+                total[n][i] += value
+        body.append((label, *(f"{r[n]['correct']}/{r[n]['checks']}" for n in names),
+                     slash(r[n]["missed"]["time"] for n in names) + f" of {real}", slash(r[n]["false"]["time"] for n in names)))
+    body.append(("All three", *(f"{total[n][0]}/{checks}" for n in names),
+                 slash(total[n][1] for n in names) + f" of {chances}", slash(total[n][2] for n in names)))
+    table("All three sets",
+          ("Set", "Qwen right", "Luna right", "Combined right", "Real reasons missed: Qwen / Luna / Combined",
+           "False reasons: Qwen / Luna / Combined"), body)
+
+    print("\n### Other figures quoted in docs/two-model-test.md\n")
+    for label, paragraphs, rows in sets:
+        lengths = [count_words(p["text"]) for p in paragraphs.values()]
+        print(f"- {label.strip('*')}: {len(paragraphs)} paragraphs, {min(lengths)}–{max(lengths)} words.")
+    print(f"- Qwen plus only the activity part of the rule: {main['activity only']['correct']}/80.")
+    print(f"- Checks the combined rule got wrong: {', '.join(sorted(main[COMBINED]['wrong']))}.")
+    print(f"- Qwen missed a real reason in: {sorted({k for (k, _), d in main[QWEN]['decisions'].items() if new[k]['labels']['time'] and not d['time']})}.")
+    for row in test_rows:
+        if row["paragraph"] == REWRITTEN:
+            print(f"- {REWRITTEN}, {NAMES[row['model']]}, run {row['run']}: reason quote of {count_words(row['answer']['time'])} words.")
+    print(f"- Failed calls: {sum(r['answer'] is None for r in test_rows)}. Reported cost ${sum(r['cost_usd'] for r in test_rows):.4f}.")
+
+
 def chart(checked):
     """Dot and interval chart, written as plain SVG so it needs no plotting library."""
     left, right, top, step, width = 190, 60, 74, 40, 760
@@ -257,6 +399,7 @@ def main():
     args = parser.parse_args()
     if not args.rows:
         checked = report()
+        follow_up()
         if args.chart:
             chart(checked)
         return

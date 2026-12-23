@@ -13,7 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import run
 import score
-from bench import FIELDS, ROOT, load_paragraphs, load_rows, quote_status
+from bench import FIELDS, ROOT, is_valid_answer, load_paragraphs, load_rows, quote_status
 
 ANSWER = {"on": True, "who": "My uncle girl", "activity": "learn Thai sign language", "time": "The lesson take one hour forty minute"}
 FILES = ("first-prompt", "revised-prompt", "revised-prompt-groq")
@@ -182,22 +182,79 @@ class PublishedFilesTests(Offline):
                                    [(k, (1,)) for k in dev] + [(k, (1, 2)) for k in unseen] for r in runs})
         self.assertEqual({k for _, k, _ in groq}, set(unseen) | {"neighbour"})
 
-    def test_readme_tables_match_the_scorer(self):
+    def test_published_tables_match_the_scorer(self):
         text = io.StringIO()
         with contextlib.redirect_stdout(text):
             score.report()
-        printed = [line for line in text.getvalue().splitlines() if line.startswith("|")]
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        in_readme = [line for line in readme.splitlines() if re.match(r"\|.*\|$", line)]
-        self.assertGreater(len(printed), 40)
-        for line in printed:
-            self.assertIn(line, in_readme)
+        main = self.table_lines(text.getvalue())
+        text = io.StringIO()
+        with contextlib.redirect_stdout(text):
+            score.follow_up()
+        extra = self.table_lines(text.getvalue())
+        readme = self.table_lines((ROOT / "README.md").read_text(encoding="utf-8"))
+        doc = self.table_lines((ROOT / "docs/two-model-test.md").read_text(encoding="utf-8"))
+        self.assertGreater(len(main), 40)
+        self.assertGreater(len(extra), 25)
+        self.assertEqual([line for line in main if line not in readme], [])
+        self.assertEqual([line for line in extra if line not in doc], [])
+        # And the other way round: no stale results row is left in either file.
+        is_result = re.compile(r"\d+/\d+|\$\d|\d \| [-+\d]").search
+        self.assertEqual([line for line in readme if is_result(line) and line not in main + extra], [])
+        self.assertEqual([line for line in doc if is_result(line) and line not in extra], [])
+
+    @staticmethod
+    def table_lines(text):
+        return [line for line in text.splitlines() if re.match(r"\|.*\|$", line)]
+
+    def test_follow_up_files(self):
+        unseen, longer, new = (load_paragraphs(n) for n in ("unseen", "longer", "two-model-test"))
+        self.assertEqual((len(longer), len(new)), (30, 40))
+        self.assertTrue(all(p["labels"]["on"] for p in new.values()))
+        combinations = [tuple(p["labels"].values()) for p in new.values()]
+        self.assertEqual({combinations.count(c) for c in combinations}, {5})
+        for name, paragraphs, models in (("unseen-luna", unseen, [score.LUNA]), ("longer", longer, [score.QWEN, score.LUNA]),
+                                         ("two-model-test", new, [score.QWEN, score.LUNA])):
+            rows = load_rows(ROOT / f"results/{name}.jsonl")
+            self.assertEqual(sorted((r["model"], r["paragraph"], r["run"]) for r in rows),
+                             sorted((m, k, r) for m in models for k in paragraphs for r in (1, 2)))
+            self.assertTrue(all(is_valid_answer(r["answer"]) for r in rows))
+
+
+class CombiningTests(Offline):
+    TEXT = {"text": "My son can build a robot on Sunday. It takes two hours to build one."}
+
+    def decide(self, seconds=1, limit=None, **answer):
+        answer = {"on": True, "who": "", "activity": "", "time": "", **answer}
+        return score.strict_decisions({"answer": answer, "seconds": seconds}, self.TEXT, limit)
+
+    def test_either_model_is_enough_except_for_activity(self):
+        full = self.decide(who="My son", activity="build a robot", time="takes two hours")
+        empty = self.decide()
+        self.assertEqual(score.combine(full, empty), {"on": True, "who": True, "activity": False, "time": True})
+        self.assertEqual(score.combine(empty, full), score.combine(full, empty))
+        self.assertEqual(score.combine(full, full), full)
+
+    def test_one_failure_leaves_the_other_model(self):
+        full = self.decide(who="My son", activity="build a robot")
+        self.assertEqual((score.combine(None, full), score.combine(full, None), score.combine(None, None)), (full, full, None))
+
+    def test_strict_quote_check(self):
+        self.assertFalse(self.decide(activity="build robots")["activity"])
+        self.assertFalse(self.decide(on=False, who="My son")["who"])
+        paragraph = {"text": " ".join(["word"] * 30)}
+        for words, expected in ((18, True), (19, False)):
+            answer = {"on": True, "who": " ".join(["word"] * words), "activity": "", "time": ""}
+            self.assertEqual(score.strict_decisions({"answer": answer, "seconds": 1}, paragraph)["who"], expected)
+
+    def test_late_answer_is_a_failure(self):
+        self.assertIsNone(self.decide(seconds=8.1, limit=8))
+        self.assertIsNotNone(self.decide(seconds=8, limit=8))
 
 
 class SuiteTests(unittest.TestCase):
     def test_no_test_helper_hides_a_unittest_method(self):
         """An early version had a helper called `fail`, which switched off self.fail()."""
-        for case in (Offline, RunnerTests, ScorerTests, PublishedFilesTests):
+        for case in (Offline, RunnerTests, ScorerTests, CombiningTests, PublishedFilesTests):
             hidden = {n for n in vars(case) if not n.startswith("_") and hasattr(unittest.TestCase, n)}
             self.assertLessEqual(hidden, {"setUp"})
 

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "long01",
+    "text": "My older sister has a boy who is interested in old pictures of our town. In my opinion Sunday would be useful for him. At the library he can learn to repair damaged photos with a volunteer. Even one picture normally takes them a few hours. He enjoys seeing the faces become clear again. Just adding an hour at night would not help him much.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Restoring a photograph takes hours."
+  },
+  {
+    "id": "long02",
+    "text": "For example there is one father in our village who takes his little girl to the library for a maths game with other children. He cannot leave his food shop until his wife comes back. It is already almost closing time when they get there, even with the new hour. On Sunday his wife can look after the shop from morning.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Father arrives near closing."
+  },
+  {
+    "id": "long03",
+    "text": "A schoolboy living next door to me is very good at using his hands. He can go to a craft activity in the library where they make a globe with paper. It is quite messy and the children like it very much. Last time it took most of the afternoon. I would therefore choose Sunday for this boy instead of a little more time every evening.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Making a globe occupies most of an afternoon."
+  },
+  {
+    "id": "long04",
+    "text": "I think about the family of my old teacher. They live on the other side of river and his two sons would like to take part in the library spelling competition. On school day the first ferry they can take comes in just as the extra hour is ending. At weekend they are able to travel earlier and meet the other teams.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "The weekday ferry arrives too late."
+  },
+  {
+    "id": "long05",
+    "text": "My young sister likes dancing but she also wants to know more about traditional music. On Sunday the library lets children try different instruments with a local musician. When she joined this activity before, they started after lunch and were still playing at tea time. Our mother took many photos that day. I do not think one more hour in the evening can replace this.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Practice continues from lunch to tea."
+  },
+  {
+    "id": "long06",
+    "text": "A child in my English class cannot understand some words in the news. He likes to use the library to translate a whole newspaper article with a dictionary. We tried doing this in one hour several times and we never finish even half of the article. He does not want to carry the big dictionary home. Sunday opening would be good in this case.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Past attempts repeatedly ran out of time halfway."
+  },
+  {
+    "id": "long07",
+    "text": "One example is my aunt with her small daughter. They want go to library for making flower from ribbon and they need to go together because the girl too young. The mother wait for her replacement in factory for nearly all of that extra hour. This happens very often from Monday to Friday. Sunday she stay home so she can take her girl there early.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Parent's wait lasts nearly the whole hour."
+  },
+  {
+    "id": "long08",
+    "text": "In my opinion the library should offer more chances for children to do experiments. My neighbour's son wants to test which kind of soil holds water best in the science corner. After he pours the water he must leave the pots for a couple of hours before he measures it. He can look at other experiments while waiting. This is why I prefer Sunday.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "The task must span two long sessions."
+  },
+  {
+    "id": "long09",
+    "text": "My friend has a younger brother who receives extra help with reading at school. He hopes to join a drama group at the library to practise saying his lines. Even if the library closes later, by the time his special school lesson is over the group has already packed up. The Sunday group meets in the morning when he has no lesson.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "The class ends before the child is released."
+  },
+  {
+    "id": "long10",
+    "text": "My grandfather looks after my cousin who came here from another country. On Sunday the two of them can make a small book of family memories at the library using its translation service. The staff are very kind there. They sometimes spend well over an hour on just one page because they must check the meaning with him. A short evening visit is not suitable.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "A single translation takes longer than the hour."
+  },
+  {
+    "id": "long11",
+    "text": "There is a mother in our market who has two girls. They would like to use the library kitchen to learn how to make bread. The class takes about one hour and children have to stay until the bread is ready. On weekdays the last van back to their village leaves in the middle of the extra hour. I believe Sunday is more convenient.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Child must leave early to catch transport."
+  },
+  {
+    "id": "long12",
+    "text": "My nephew responsible for keep the sport equipment after school. In library he can meet a student from university to practise interview for scholarship. He really need this chance because he is shy when meeting new people. After put everything away and reach there only few minutes left of the longer opening. On Sunday he can talk with no worry.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Only minutes remain after school duties."
+  },
+  {
+    "id": "long13",
+    "text": "My cousin has a son who loves insects and often brings them inside the house. He could go to the library on Sunday to search for the name of a beetle and draw it in a small notebook. In this way he can study without disturbing his mother. Only one additional hour in the evening is too short to do those two things.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Listing two tasks does not show a shortage."
+  },
+  {
+    "id": "long14",
+    "text": "I agree with Sunday because a girl like my father's youngest sister can do many useful things in a public place. She wants to learn how to borrow electronic books on her phone from a librarian. She feels more relaxed on Sunday than at other times. An extra hour after school is not enough for her in my view.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "More enjoyable on Sunday is a preference."
+  },
+  {
+    "id": "long15",
+    "text": "Last holiday my family spent a few hours at the beach and my little brother found some plastic there. It made him interested in the sea. If library opens on Sunday he can look for information about sea pollution in a magazine. He can also take notes for his class. There is not enough time in one evening hour in my opinion.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Time mentioned is the length of a past holiday."
+  },
+  {
+    "id": "long16",
+    "text": "As I see it Sunday is good for the children especially the son of my neighbour who likes to learn by himself. In the public library he can practise writing his name in Chinese with a brush. He needs more time for this so one hour is too short. I think we should give him enough time to develop his talent.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "An assertion that the task needs time is circular."
+  },
+  {
+    "id": "long17",
+    "text": "My brother has two young boys. They do not like to sit with a book all the time but they are very active. On Sunday the library could teach them how to read a compass and use it to find a hidden envelope. This will be very exciting for them. One extra hour is not enough to do it properly.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Two skills are named without an obstacle."
+  },
+  {
+    "id": "long18",
+    "text": "I prefer the Sunday plan for a girl in my street who is always asking about animals. Her family often waits a long time for a table at a restaurant on Sunday. They could visit the library before lunch and look up how to take care of a rabbit. I feel the evening plan gives too little time for this activity.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "The long wait is for Sunday lunch only."
+  },
+  {
+    "id": "long19",
+    "text": "In our area one child I know likes to make things from old clothes. If the library opens on Sunday she can follow a video in the media room and turn an old shirt into a bag. She can show it to her friends later. I am sure she will never finish in one hour. For this reason I support opening on Sunday.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Never finishing is a prediction without a reason."
+  },
+  {
+    "id": "long20",
+    "text": "My elder sister is a single mother and her boy is interested in money. On Sunday they can join an activity about shopping in the library. They will choose some goods, count the change and discuss what is cheaper. It is real life skill for young people and I think the extra hour on weekdays cannot give them enough time.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Several tasks but no timing information."
+  },
+  {
+    "id": "long21",
+    "text": "A girl in our class cannot afford paint and brushes. For this reason she would get a benefit from opening the library on Sunday because the library has free materials. She can paint a picture of her house there for the school exhibition. I feel one hour more in evening is not enough for her and Sunday opening is the best way.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Lack of supplies explains using the library only."
+  },
+  {
+    "id": "long22",
+    "text": "My niece likes to spend the whole morning in the library on Sunday if possible. It is a cool place and the people are kind to her. She wants to ask the librarian to help her find a poem about rain. She could then write it on a birthday card for her teacher. One more hour on a school day seems too short.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "A long Sunday visit is optional."
+  },
+  {
+    "id": "long23",
+    "text": "Although I prefer Sunday for the library, I do not think an extra hour would be useless. A primary school pupil in my apartment wants to learn how to fold a paper boat. The volunteer shows it in about ten minutes and the child can practise after that. An hour is more than enough even if he makes several mistakes.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Both tasks fit within the hour."
+  },
+  {
+    "id": "long24",
+    "text": "My sister has a daughter who likes to listen to people speaking Japanese. The language club at the library lasts a few hours on Sunday but she only wants to take the short pronunciation test. It is possible to take it separately in the evening. She would have plenty of time in one hour and still get home for dinner.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "The long event has a short independent part."
+  },
+  {
+    "id": "long25",
+    "text": "For example my cousin finishes training quite late so he would arrive at the library near the end of the new hour. He only needs to collect a reserved bag of science materials for a school activity. This is done in a few minutes and he will still have time to spare. Sunday would be nicer because he could meet friends.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "A late arrival still leaves enough time."
+  },
+  {
+    "id": "long26",
+    "text": "My little girl is learning to tell the time and the library has a game with a large clock. I would take her there on Sunday when I can sit beside her. At first I thought she could never finish the game in one hour. However last week she did it twice in that time so the evening hour is sufficient too.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Student explicitly reports finishing inside an hour."
+  },
+  {
+    "id": "long27",
+    "text": "It would be very useful for children if the library can open on Sunday. They could join a group to learn about the stars and make a model of the sky. Usually it takes almost half a day to put all the small lights into the right places. An extension of one hour on weekdays will not give children this chance.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "No particular child, but a long activity."
+  },
+  {
+    "id": "long28",
+    "text": "A family running a small laundry near my house has one daughter. On school days the parents both work until after the library closes even when the full extra hour is included. They do not let her go to the library alone because she is too young. If it opens on Sunday the whole family can be there together.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    },
+    "label_reason": "Specific child and clash, no activity."
+  },
+  {
+    "id": "long29",
+    "text": "Libraries are important places for education and many children would like to go on Sunday. They could use a programme there to design a flag for their school and print the result in colour. This can help them learn about art and technology. I think one additional hour at the end of a weekday is too short for children.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Generic children and a named task, no reason."
+  },
+  {
+    "id": "long30",
+    "text": "The youngest boy in my family is very quiet and he likes the library more than the busy park. I think it is good to open the library on Sunday because his parents can take him to read books there. They all like being in the same place. Just one hour extra in the evening is not enough for this boy.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "General reading and unsupported time claim."
+  }
+]

@@ -39,6 +39,10 @@ def quote_status(quote, text):
     return "found" if re.search(pattern, text, re.IGNORECASE) else "not_found"
 
 
+def count_words(text):
+    return len(re.findall(r"[a-z0-9]+(?:[’'-][a-z0-9]+)*", text, re.IGNORECASE))
+
+
 def is_valid_answer(answer):
     return (
         isinstance(answer, dict)
