@@ -1,0 +1,332 @@
+[
+  {
+    "id": "h01",
+    "text": "A girl who lives beside our shop likes birds. On Sunday she can use the library computer to identify a bird from its song. One hour after school is certainly too short for this.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Only a verdict about time."
+  },
+  {
+    "id": "h02",
+    "text": "My aunt sells fruit and has a boy in primary school. They can visit the library on Sunday to look at a map and plan a bicycle route together. An hour in the evening is not enough for both things.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Two steps without a constraint."
+  },
+  {
+    "id": "h03",
+    "text": "On Sunday children can practise speaking with foreign volunteers at the library. They can ask questions and learn new words but one hour is too little for them.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "A named task but generic children and no time evidence."
+  },
+  {
+    "id": "h04",
+    "text": "A student in my dance team wants to use the library music room to practise the flute. She leaves rehearsal at seven. The last person can enter that room at six thirty even if the library stays open until eight. Sunday is better.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Last admission precedes arrival."
+  },
+  {
+    "id": "h05",
+    "text": "My uncle girl want learn Thai sign language at library Sunday. The lesson take one hour forty minute so evening extra hour she cannot learn to the end.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Broken English gives an explicit duration."
+  },
+  {
+    "id": "h06",
+    "text": "Children could print their own badges at the library on Sundays. During the week the queue for the printer alone takes an hour before anyone can start printing.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "A required wait consumes the hour for any child."
+  },
+  {
+    "id": "h07",
+    "text": "My youngest cousin collects stamps. On Sunday he can check the price of one stamp in the library catalogue. Even on a weekday he could finish in fifteen minutes so one hour is plenty.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "The short job fits comfortably."
+  },
+  {
+    "id": "h08",
+    "text": "A boy on our football team could use the library scanner on Sunday to save old team photos. He needs twenty minutes to set up and thirty to scan everything. He would still finish within the extra hour.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Both stages fit despite a slow start."
+  },
+  {
+    "id": "h09",
+    "text": "Children could go to the library on Sunday and practise typing on the keyboards. The practice lasts for half an hour so an extra hour in the evening would also work well.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Generic users explicitly have enough time."
+  },
+  {
+    "id": "h10",
+    "text": "My piano teacher has a daughter in grade five. She would enjoy playing word bingo at the library on Sunday. People think an hour is too short but she can play three rounds in that time and go home early.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Writer rejects a shortage after describing one."
+  },
+  {
+    "id": "h11",
+    "text": "A child in my building has to share one small room with five people. He likes to read books in the library on Sunday. One hour is not enough in my opinion.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "Specific child only reads unspecified books."
+  },
+  {
+    "id": "h12",
+    "text": "Families can spend good time on Sunday in library and it make children happy. If open in evening longer it still too short and not so good as Sunday.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "No individual, task or cause."
+  },
+  {
+    "id": "h13",
+    "text": "The woman who cleans our school takes care of two small grandchildren. Her shift ends exactly when the extra evening hour ends. On Sunday she can take them to the library and spend time there.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    },
+    "label_reason": "Caregiver arrives at closing, task unspecified."
+  },
+  {
+    "id": "h14",
+    "text": "My twin neighbours want to try the flight simulator at the library on Sunday. There is only one seat and each lesson takes thirty five minutes. Both boys cannot have a turn in the extra hour.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Two mandatory turns add up to more than an hour."
+  },
+  {
+    "id": "h15",
+    "text": "My friend has a little sister who loves cooking. In the library on Sunday she could find a cake recipe and copy it into her notebook. The evening hour would be too short because these things need more time.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Two tasks and a restatement give no independent reason."
+  },
+  {
+    "id": "h16",
+    "text": "A taxi driver near my house wants to help his son watch a wildlife film at the library. By the time his father brings him after work the headphones have already been locked away for the night. They could watch on Sunday.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "The equipment is returned before the parent can arrive."
+  },
+  {
+    "id": "h17",
+    "text": "I support Sunday opening because children can meet in the library to solve a mystery using clues hidden on different shelves. They can work in teams and make new friends.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Detailed activity and Sunday preference only."
+  },
+  {
+    "id": "h18",
+    "text": "A girl from the island could attend the library safety course on Sunday. On weekdays the extra hour starts at five and the course finishes at six but her last boat home leaves at five twenty.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "A fixed finishing time conflicts with an early departure."
+  },
+  {
+    "id": "h19",
+    "text": "My landlady have son he go library for clay class Sunday. Evening he must wait mother forty minutes in that extra hour and class need fifty minutes so he miss.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Broken grammar identifies a concrete loss of time."
+  },
+  {
+    "id": "h20",
+    "text": "The man who delivers milk to us has a son with poor eyesight. Sunday is his day off so they could be at the library together. I think this is very useful for the boy.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "Caregiver and child only visit."
+  },
+  {
+    "id": "h21",
+    "text": "Children should go to library in Sunday for read books. One more hour at night is too short because it is only sixty minutes and that is not enough.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "Generic reading and a circular claim."
+  },
+  {
+    "id": "h22",
+    "text": "On Sundays children can join a film club at the library and discuss a documentary. The film itself lasts eighty minutes without the discussion so one evening hour will not do.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Long screening without a particular family."
+  },
+  {
+    "id": "h23",
+    "text": "My classmate helps her parents sell flowers. On Sunday she is free to visit the library to design a poster for their stall. She says the extra hour on weekdays is much too short.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Sunday availability does not explain why the hour is short."
+  },
+  {
+    "id": "h24",
+    "text": "A boy I teach likes art. He could join the library printing group on Sunday. After the first colour the ink has to dry for a full hour before he can add the next colour.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "Drying alone consumes the session."
+  },
+  {
+    "id": "h25",
+    "text": "Children can use the library garden on Sunday to plant beans and draw the seeds. If they come in the extra hour there is no time to do all this work.",
+    "labels": {
+      "on": true,
+      "who": false,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "No specific family and no indication of duration."
+  },
+  {
+    "id": "h26",
+    "text": "A nurse in our street has three boys. She works through the whole extra hour every weekday and cannot take them then. They would enjoy a Sunday visit to the library.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": false,
+      "time": true
+    },
+    "label_reason": "No task, but an explicit scheduling clash."
+  },
+  {
+    "id": "h27",
+    "text": "Schools should provide a free breakfast for pupils because many of them come to class hungry. Rice and eggs are cheap and help them to study well before lunch.",
+    "labels": {
+      "on": false,
+      "who": false,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "An unrelated argument about school food."
+  },
+  {
+    "id": "h28",
+    "text": "The library should stay open later from Monday to Friday rather than on Sunday. Adults in my office need a place to check their personal email after work.",
+    "labels": {
+      "on": false,
+      "who": false,
+      "activity": false,
+      "time": false
+    },
+    "label_reason": "Only supports evenings for adults."
+  },
+  {
+    "id": "h29",
+    "text": "My little neighbour lives far from town on weekends and spends two hours travelling back on Sunday. He likes to play a geography quiz at the library that day. On weekdays the library is next to his school. He says one hour is too short.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": false
+    },
+    "label_reason": "Duration belongs to Sunday travel, not the evening activity."
+  },
+  {
+    "id": "h30",
+    "text": "My stepbrother would like to learn first aid in the library on Sunday. During the week he reaches the library ten minutes after the extra hour begins. For safety the trainer admits nobody once the demonstration has started at the beginning of that hour.",
+    "labels": {
+      "on": true,
+      "who": true,
+      "activity": true,
+      "time": true
+    },
+    "label_reason": "A missed beginning makes joining impossible."
+  }
+]

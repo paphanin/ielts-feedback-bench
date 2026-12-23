@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+<title>Share of unseen checks with all four judgements right</title>
+<desc>Qwen 3.8 27B 87%, interval 73 to 97%. Gemma 4 31B 85%, interval 72 to 97%. Qwen 4 35B A3B 85%, interval 73 to 95%. gpt-oss-120b, medium 80%, interval 67 to 92%.</desc>
+<rect width="760" height="286" rx="8" fill="#fcfcfb"/>
+<text x="20" y="30" font-size="16" font-weight="600" fill="#0b0b0b">The leading models are too close to separate</text>
+<text x="20" y="52" fill="#52514e">All four judgements right, after quote check. 30 unseen paragraphs, two runs each.</text>
+<line x1="190.0" x2="190.0" y1="74" y2="234" stroke="#e1e0d9"/>
+<text x="190.0" y="252" text-anchor="middle" font-size="12" fill="#52514e">50%</text>
+<line x1="292.0" x2="292.0" y1="74" y2="234" stroke="#e1e0d9"/>
+<text x="292.0" y="252" text-anchor="middle" font-size="12" fill="#52514e">60%</text>
+<line x1="394.0" x2="394.0" y1="74" y2="234" stroke="#e1e0d9"/>
+<text x="394.0" y="252" text-anchor="middle" font-size="12" fill="#52514e">70%</text>
+<line x1="496.0" x2="496.0" y1="74" y2="234" stroke="#e1e0d9"/>
+<text x="496.0" y="252" text-anchor="middle" font-size="12" fill="#52514e">80%</text>
+<line x1="598.0" x2="598.0" y1="74" y2="234" stroke="#e1e0d9"/>
+<text x="598.0" y="252" text-anchor="middle" font-size="12" fill="#52514e">90%</text>
+<line x1="700.0" x2="700.0" y1="74" y2="234" stroke="#e1e0d9"/>
+<text x="700.0" y="252" text-anchor="middle" font-size="12" fill="#52514e">100%</text>
+<text x="176" y="99.0" text-anchor="end" fill="#0b0b0b">Qwen 3.8 27B</text>
+<line x1="428.0" x2="666.0" y1="94.0" y2="94.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="564.0" cy="94.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="564.0" y="84.0" text-anchor="middle" font-size="12" fill="#0b0b0b">87%</text>
+<text x="176" y="139.0" text-anchor="end" fill="#0b0b0b">Gemma 4 31B</text>
+<line x1="411.0" x2="666.0" y1="134.0" y2="134.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="547.0" cy="134.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="547.0" y="124.0" text-anchor="middle" font-size="12" fill="#0b0b0b">85%</text>
+<text x="176" y="179.0" text-anchor="end" fill="#0b0b0b">Qwen 4 35B A3B</text>
+<line x1="428.0" x2="649.0" y1="174.0" y2="174.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="547.0" cy="174.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="547.0" y="164.0" text-anchor="middle" font-size="12" fill="#0b0b0b">85%</text>
+<text x="176" y="219.0" text-anchor="end" fill="#0b0b0b">gpt-oss-120b, medium</text>
+<line x1="360.0" x2="615.0" y1="214.0" y2="214.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="496.0" cy="214.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="496.0" y="204.0" text-anchor="middle" font-size="12" fill="#0b0b0b">80%</text>
+<text x="20" y="274" font-size="12" fill="#52514e">Lines are 95% bootstrap intervals over paragraphs. The axis starts at 50%.</text></svg>

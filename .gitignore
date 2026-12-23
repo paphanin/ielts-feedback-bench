@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
+results/my-run*
+*.ledger.jsonl

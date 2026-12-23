@@ -1,0 +1,31 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "comparison",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "who": {
+          "type": "string"
+        },
+        "activity": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "on",
+        "who",
+        "activity",
+        "time"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
